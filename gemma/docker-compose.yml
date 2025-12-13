@@ -1,0 +1,28 @@
+version: '2.24'
+services:
+  auto-design:
+    build:
+      context: .
+      dockerfile: src/Dockerfile
+    volumes:
+      - ./data:/data
+    env_file:
+      - src/.env
+    ports:
+      - 8042:8042
+
+  llama-connector:
+    build:
+      context: .
+      dockerfile: llama_connector/Dockerfile
+    volumes:
+      - ./data:/data
+    ports:
+      - 8052:8052
+
+  llama:
+    build:
+      context: .
+      dockerfile: llama/Dockerfile
+    env_file:
+      - llama/.env
